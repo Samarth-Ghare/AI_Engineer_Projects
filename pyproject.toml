@@ -1,0 +1,18 @@
+
+[project]
+name = "day1-candidate-management"
+version = "0.1.0"
+description = "A modular Python candidate management application"
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
