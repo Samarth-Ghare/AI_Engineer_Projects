@@ -4,10 +4,17 @@ name = "day1-candidate-management"
 version = "0.1.0"
 description = "A modular Python candidate management application"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "email-validator>=2.4.0",
+    "fastapi>=0.168.1",
+    "psycopg[binary]>=3.3.10",
+    "sqlalchemy>=2.1.10",
+    "uvicorn[standard]>=0.58.0",
+]
 
 [dependency-groups]
 dev = [
+    "httpx>=0.29.0",
     "pytest>=9.2.0",
 ]
 

@@ -1,4 +1,9 @@
 from app.models.candidate import Candidate
+from app.utils.exceptions import(
+  CandidateAlreadyExistsError,
+  CandidateNotFoundError,
+)
+
 
 class CandidateRepository:
   def __init__(self):
@@ -7,7 +12,9 @@ class CandidateRepository:
   #1 Add candidate
   def add(self, candidate: Candidate) -> None:
     if candidate.candidate_id in self.candidates:
-      raise ValueErrror("Candidate already Exists")
+      raise CandidateAlreadyExistsError(
+        f"Candidate {candidate.candidate_id} already exists"
+      )
 
     self.candidates[candidate.candidate_id] = candidate
   
@@ -22,7 +29,9 @@ class CandidateRepository:
   #4 Update Candidate
   def update(self, candidate: Candidate) -> bool:
     if candidate.candidate_id not in self.candidates:
-      return False
+      raise CandidateNotFoundError(
+        f"Candidate {candidate.candidate_id} not found"
+      )
     
     self.candidates[candidate.candidate_id] = candidate
     return True
@@ -30,7 +39,9 @@ class CandidateRepository:
   # 5. Delete Candidate
   def delete(self, candidate_id:str) -> bool:
     if candidate_id not in self.candidates:
-      return False
+      raise CandidateNotFoundError(
+        f"Candidate {candidate_id} not found"
+      )
     
     del self.candidates[candidate_id]
     return True 
